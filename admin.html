@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHEAP X SMM Admin</title>
+
+<style>
+body{margin:0;background:#0b1020;color:white;font-family:Arial}
+header{background:#17223a;padding:22px;text-align:center;color:#38bdf8}
+main{padding:20px}
+.card{background:#17223a;padding:20px;margin:15px 0;border-radius:12px}
+button{background:#168bd0;color:white;border:0;padding:13px;border-radius:8px;margin:5px}
+#dashboard{display:none}
+</style>
+</head>
+
+<body>
+
+<div id="loading" style="text-align:center;padding:50px">
+Verifying Admin...
+</div>
+
+<div id="dashboard">
+
+<header>
+<h2>CHEAP X SMM</h2>
+<p>ADMIN PANEL</p>
+</header>
+
+<main>
+<h2>Dashboard</h2>
+
+<div class="card">Total Orders: 0</div>
+<div class="card">Total Customers: 0</div>
+<div class="card">Pending Payments: 0</div>
+<div class="card">Total Revenue: ₹0</div>
+
+<button>Orders</button>
+<button>Add Funds</button>
+<button>Settings</button>
+<button onclick="logout()">Logout</button>
+
+</main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+apiKey: "AIzaSyAwLFAdNgvNMz5itsgcXlxbt3-LYvQ2CQA",
+authDomain: "cheap-x-smm.firebaseapp.com",
+projectId: "cheap-x-smm",
+storageBucket: "cheap-x-smm.firebasestorage.app",
+messagingSenderId: "1038150348122",
+appId: "1:1038150348122:web:fb5ce0d6026794feccd763"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+auth.onAuthStateChanged(async (user) => {
+
+if (!user) {
+window.location.replace("login.html");
+return;
+}
+
+try {
+const doc = await db.collection("admin").doc(user.uid).get();
+
+if (doc.exists && doc.data().role === "admin") {
+
+document.getElementById("loading").style.display = "none";
+document.getElementById("dashboard").style.display = "block";
+
+} else {
+
+await auth.signOut();
+window.location.replace("login.html");
+
+}
+
+} catch (error) {
+
+document.getElementById("loading").innerText =
+"Verification failed. Please try again.";
+
+console.log(error);
+
+}
+
+});
+
+function logout() {
+auth.signOut().then(() => {
+window.location.replace("login.html");
+});
+}
+
+</script>
+
+</body>
+</html>

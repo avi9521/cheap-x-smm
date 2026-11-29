@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+button, a {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  input, select, textarea, button {
+    max-width: 100%;
+  }
+}
+  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEAP X SMM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>🚀 CHEAP X SMM</h2>
+<button onclick="window.location.href='login.html'">
+    Login
+</button>
+    </button>
+</header>
+
+<div class="welcome">
+    <h1>Welcome to CHEAP X SMM</h1>
+    <p>Your Social Media Marketing Platform</p>
+</div>
+
+<div class="stats">
+    <div class="card">
+        <h3>Services</h3>
+        <p>Multiple</p>
+    </div>
+
+    <div class="card">
+        <h3>Orders</h3>
+        <p>Easy Management</p>
+    </div>
+</div>
+
+<h2 class="heading">Our Services</h2>
+
+<div class="services">
+    <div class="service">
+        <h3>📸 Instagram</h3>
+        <p>Profile Promotion</p>
+    </div>
+
+    <div class="service">
+        <h3>▶️ YouTube</h3>
+        <p>Video Promotion</p>
+    </div>
+
+    <div class="service">
+        <h3>📘 Facebook</h3>
+        <p>Page Promotion</p>
+    </div>
+
+    <div class="service">
+        <h3>✈️ Telegram</h3>
+        <p>Channel Promotion</p>
+    </div>
+</div>
+
+<footer>
+    © 2026 CHEAP X SMM
+</footer>
+
+<section class="order-section">
+
+    <h2>🛒 Place New Order</h2>
+    <p class="subtitle">Choose your marketing service</p>
+
+    <form id="orderForm">
+
+        <label>Select Platform</label>
+        <label>Select Platform</label>
+<select id="platform" required>
+    <option value="">Choose Platform</option>
+    <option value="Instagram">Instagram</option>
+    <option value="YouTube">YouTube</option>
+    <option value="Facebook">Facebook</option>
+    <option value="Telegram">Telegram</option>
+</select>
+
+<label>Select Service</label>
+<select id="service" required>
+    <option value="">Choose Service</option>
+</select>
+        <label>Select Service</label>
+        <select id="service" required>
+            <option value="">Choose Service</option>
+            <option>Profile Promotion</option>
+            <option>Content Promotion</option>
+            <option>Video Promotion</option>
+            <option>Social Media Marketing</option>
+            <option>Profile Audit</option>
+        </select>
+
+        <label>Campaign Link</label>
+        <input type="url" placeholder="Enter your profile or content link" required>
+
+        <label>Campaign Budget (₹)</label>
+        <select id="budget" required>
+            <option value="">Select Budget</option>
+            <option value="100">₹100</option>
+            <option value="200">₹200</option>
+            <option value="500">₹500</option>
+            <option value="1000">₹1000</option>
+        </select>
+
+        <button type="submit">Submit Order</button>
+
+    </form>
+
+    <p id="orderMessage"></p>
+
+</section>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    document.getElementById("orderMessage").textContent =
+        "Demo order submitted successfully!";
+
+    this.reset();
+});
+</script>
+</body>
+<div style="background:#181818;
+padding:15px;
+border-radius:15px;
+display:flex;
+align-items:center;
+gap:12px;
+max-width:320px;
+margin:15px auto;
+border:1px solid #333;">
+
+  <div style="font-size:32px;">📸</div>
+
+  <div style="flex:1;">
+    <b style="color:white;">CHEAP X SMM</b>
+    <div style="color:#aaa;font-size:13px;">
+      @uxz_avinash
+    </div>
+  </div>
+
+  <a href="https://www.instagram.com/uxz_avinash/"
+  target="_blank"
+  style="background:#d62976;
+  color:white;
+  padding:9px 12px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:12px;">
+  Follow
+  </a>
+
+</div>
+  <script>
+const platform = document.getElementById("platform");
+const service = document.getElementById("service");
+
+const services = {
+    Instagram: [
+        "Content Strategy",
+        "Viral Content Ideas",
+        "Hashtag Research",
+        "Keyword Research",
+        "Content Optimization",
+        "Trending Topic Research",
+        "Profile Audit"
+    ],
+    YouTube: [
+        "Content Strategy",
+        "Viral Content Ideas",
+        "Hashtag Research",
+        "Keyword Research",
+        "Content Optimization",
+        "Trending Topic Research",
+        "Channel Audit"
+    ],
+    Facebook: [
+        "Content Strategy",
+        "Viral Content Ideas",
+        "Hashtag Research",
+        "Keyword Research",
+        "Content Optimization",
+        "Trending Topic Research",
+        "Page Audit"
+    ],
+    Telegram: [
+        "Content Strategy",
+        "Viral Content Ideas",
+        "Hashtag Research",
+        "Keyword Research",
+        "Content Optimization",
+        "Trending Topic Research",
+        "Channel Audit"
+    ]
+};
+
+platform.addEventListener("change", function() {
+    service.innerHTML = '<option value="">Choose Service</option>';
+
+    const selected = services[this.value] || [];
+
+    selected.forEach(function(item) {
+        const option = document.createElement("option");
+        option.textContent = item;
+        option.value = item;
+        service.appendChild(option);
+    });
+});
+  </script>
+</body>
+</html>
+

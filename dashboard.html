@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<htm>
+<head>
+    <title>CHEAP X SMM - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #090909;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background: #171020;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #8b35ff;
+        }
+
+        h2 {
+            color: #b56aff;
+        }
+
+        .card {
+            background: #171717;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+            border: 1px solid #292929;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #8b35ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+              .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #333;
+            gap: 10px;
+        }
+
+        .price-item b {
+            color: #b56aff;
+            white-space: nowrap;
+        }
+      
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #151515;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    border-top: 1px solid #8b35ff;
+    z-index: 9999;
+}
+
+.bottom-nav a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+}
+
+.bottom-nav span {
+    font-size: 22px;
+}
+
+.bottom-nav small {
+    color: #bbb;
+}
+
+body {
+    padding-bottom: 90px;
+}
+
+    </style>
+</head>
+
+<body>
+
+    < class="header">
+        <h2>🚀 CHEAP X SMM</h2>
+        <p>Welcome to your Dashboard</p>
+        <h3 id="username">Loading...</h3>
+      <p id="useremail">Loading Email...</p>
+    <div class="card" id="services">
+    <h3>💎 Our Services & Pricing</h3>
+
+    <div class="price-item">
+        <span>Instagram Reel Editing</span>
+        <b>₹149</b>
+    </div>
+
+    <div class="price-item">
+        <span>YouTube Thumbnail Design</span>
+        <b>₹79</b>
+    </div>
+
+    <div class="price-item">
+        <span>Logo Design</span>
+        <b>₹199</b>
+    </div>
+
+    <div class="price-item">
+        <span>Social Media Post Design</span>
+        <b>₹99</b>
+    </div>
+
+    <div class="price-item">
+        <span>YouTube Video Editing</span>
+        <b>₹299</b>
+    </div>
+
+    <div class="price-item">
+        <span>Instagram Story Design</span>
+        <b>₹79</b>
+    </div>
+
+    <div class="price-item">
+        <span>5 Social Media Posts</span>
+        <b>₹399</b>
+    </div>
+        <h3 id="history">📦 My Orders</h3>
+        <p>Total Orders: <span id="totalOrders">0</span></p>
+<p>Pending Orders: <span id="pendingOrders">0</span></p>
+<p>Completed Orders: <span id="completedOrders">0</span></p>
+
+<div id="ordersList">
+    <p>No orders yet.</p>
+</div>
+    </div>
+
+    <div class="card">
+        <h3 id="fund">💰 My Wallet</h3>
+        <p>Available Balance: ₹<span id="walletBalance">0</span></p>
+
+        <button type="button" onclick="document.getElementById('fundsBox').style.display='block'">
+            + Add Funds
+        </button>
+
+        <div id="fundsBox" style="display:none; margin-top:15px;">
+            <h3>Payment Instructions</h3>
+
+            <div style="background:#222; padding:20px; border-radius:12px; text-align:center;">
+                <p>📷 Your Payment QR Code</p>
+                <img src="payment-qr.jpg"
+     alt="Payment QR Code"
+     style="width:100%; max-width:280px; border-radius:10px;">
+            </div>
+
+            <p>1. Scan the QR and make payment.</p>
+            <p>2. Take a screenshot of your payment.</p>
+            <p>3. Send the screenshot on Instagram:
+                <a href="https://www.instagram.com/uxz_avinash/"
+                   target="_blank" rel="noopener">
+                   @uxz_avinash
+                </a>
+            </p>
+
+            <p style="color:#b58cff;">
+                Note: Your funds will be added within 24 hours after payment verification.
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 id="profile">👤 My Account</h3>
+        <p>Account Status: Active</p>
+        <button onclick="logoutUser()">Logout</button>
+    </div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script>
+const firebaseConfig = {
+    apiKey: "AIzaSyAwLFAdNgvNMz5itsgcXlxbt3-LYvQ2CQA",
+    authDomain: "cheap-x-smm.firebaseapp.com",
+    projectId: "cheap-x-smm",
+    storageBucket: "cheap-x-smm.firebasestorage.app",
+    messagingSenderId: "1038150348122",
+    appId: "1:1038150348122:web:fb5ce0d6026794feccd763"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+firebase.auth().onAuthStateChanged(function(user) {
+    if (user) {
+        document.getElementById("username").innerText =
+            user.displayName || "Customer";
+      document.getElementById("useremail").innerText = user.email;
+    } else {
+        window.location.href = "login.html";
+    }
+});
+
+function logoutUser() {
+    firebase.auth().signOut().then(() => {
+        window.location.href = "login.html";
+    });
+}
+  </script>
+  
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+    <a href="#services">
+        <span>🛍️</span>
+        <small>Service</small>
+    </a>
+
+    <a href="#fund">
+        <span>💰</span>
+        <small>Fund</small>
+    </>
+
+    <a href="#profile">
+        <span>👤</span>
+        <small>Profile</small>
+    </>
+
+    <a href="#history">
+        <span>📜</span>
+        <small>History</small>
+    </>
+</div>
+
+</body>
+</htm
