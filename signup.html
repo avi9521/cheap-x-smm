@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - CHEAP X SMM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #09000f;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .signup-box {
+            width: 100%;
+            max-width: 380px;
+            background: #160b22;
+            padding: 30px 22px;
+            border: 1px solid #812cff;
+            border-radius: 18px;
+            box-shadow: 0 0 25px #6d20aa55;
+            text-align: center;
+        }
+
+        h2 {
+            color: #c084fc;
+        }
+
+        p {
+            color: #c4b5d0;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 9px 0;
+            border: 1px solid #583477;
+            border-radius: 9px;
+            background: #0d0614;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #9333ea;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        a {
+            color: #c084fc;
+            text-decoration: none;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="signup-box">
+        <h2>🚀 CHEAP X SMM</h2>
+        <p>Create your new account</p>
+
+        <input type="text" id="name" placeholder="Enter Your Name">
+
+<input type="email" id="email" placeholder="Enter Email">
+
+<input type="password" id="password" placeholder="Create Password">
+
+<button type="button" onclick="signupUser()">Create Account</button>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+
+        <a class="back" href="index.html">← Back to Home</a>
+    </div>
+  
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyAwLFAdNgvNMz5itsgcXlxbt3-LYvQ2CQA",
+    authDomain: "cheap-x-smm.firebaseapp.com",
+    projectId: "cheap-x-smm",
+    storageBucket: "cheap-x-smm.firebasestorage.app",
+    messagingSenderId: "1038150348122",
+    appId: "1:1038150348122:web:fb5ce0d6026794feccd763"
+};
+
+firebase.initializeApp(firebaseConfig);
+console.log("Firebase Connected!");
+console.log("Firebase Connected!");
+
+function signupUser() {
+    
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!name || !email || !password) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    firebase.auth().createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+            return userCredential.user.updateProfile({
+                displayName: name
+            });
+        })
+        .then(() => {
+            alert("Account created successfully!");
+            window.location.href = "login.html";
+        })
+        .catch((error) => {
+            alert(error.message);
+        });
+  }
+</script>
+
+</body>
+</html>
